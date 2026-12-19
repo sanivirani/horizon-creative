@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { nav } from "@/lib/site";
+import { nav, whatsappLink } from "@/lib/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -32,15 +32,17 @@ export default function Header() {
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {nav.map((item) => (
-            <a key={item.href} href={item.href} className="text-sm font-medium text-ink/80 hover:text-brand">
+            <a key={item.href} href={item.href} className="relative text-sm font-medium text-ink/80 transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-brand after:transition-all hover:text-brand hover:after:w-full">
               {item.label}
             </a>
           ))}
           <a
-            href="#get-audit"
-            className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-gradient rounded-full px-5 py-2.5 text-sm font-semibold text-white"
           >
-            Get free audit
+            Let&apos;s talk
           </a>
         </nav>
 
@@ -76,11 +78,13 @@ export default function Header() {
             </a>
           ))}
           <a
-            href="#get-audit"
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-5 block rounded-full bg-brand py-3.5 text-center font-semibold text-white"
+            className="btn-gradient mt-5 block rounded-full py-3.5 text-center font-semibold text-white"
           >
-            Get free audit
+            Chat on WhatsApp
           </a>
         </nav>
       )}

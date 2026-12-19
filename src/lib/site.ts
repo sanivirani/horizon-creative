@@ -21,9 +21,12 @@ export const site = {
 
 export const whatsappLink = `https://wa.me/${site.phoneE164.replace("+", "")}?text=${encodeURIComponent(site.whatsappText)}`;
 
+export const emailLink = `mailto:${site.email}?subject=${encodeURIComponent("Project inquiry from horizoncreative.in")}&body=${encodeURIComponent("Hi Horizon Creative,\n\nBusiness name:\nWebsite / Instagram:\nWhat I need help with:\n\nThanks!")}`;
+
 export const nav = [
   { label: "Services", href: "#services" },
-  { label: "Free audit", href: "#audit-info" },
+  { label: "Who we help", href: "#who" },
+  { label: "Free audit", href: "#audit" },
   { label: "Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -103,7 +106,7 @@ export const reasons = [
 export const faqs = [
   {
     q: "What is the free growth audit?",
-    a: "A review of your website or store, social media and ads. We send you our findings and the three changes we would make first. It is free and there is no obligation to work with us.",
+    a: "A review of your website or store, social media and ads. Send us your website or Instagram link on WhatsApp or email, and we send back our findings and the three changes we would make first. It is free and there is no obligation to work with us.",
   },
   {
     q: "What kind of businesses do you work with?",
@@ -123,25 +126,15 @@ export const faqs = [
   },
   {
     q: "How soon will I hear back?",
-    a: "We usually reply to audit requests within one working day, by email or WhatsApp.",
+    a: "Message us on WhatsApp or email. We usually reply within one working day.",
   },
 ];
 
-export const serviceOptions = [
-  "Branding",
-  "Website / Shopify store",
-  "Meta & Google Ads",
-  "Social media",
-  "Video & reels",
-  "Graphic design",
-  "Not sure yet",
+export const industries = [
+  { title: "D2C & e-commerce brands", text: "Shopify stores, product content and ads that turn browsers into buyers.", image: "/img/laptopstore.webp" },
+  { title: "Retail & local businesses", text: "Get found nearby, look trustworthy online and bring people through the door.", image: "/img/storefront.webp" },
+  { title: "Service & B2B companies", text: "A sharp brand and website that win enquiries and make sales calls easier.", image: "/img/team.webp" },
+  { title: "New businesses & startups", text: "Launch with a brand, website and social presence that look established from day one.", image: "/img/piggy.webp" },
 ];
 
-export const budgetOptions = [
-  "Under ₹25,000",
-  "₹25,000 – ₹75,000",
-  "₹75,000 – ₹2,00,000",
-  "Above ₹2,00,000",
-  "Outside India (USD)",
-  "Not sure yet",
-];
+export const heroChips = ["Shopify", "Meta Ads", "Google Ads", "Reels", "Branding", "SEO"];
