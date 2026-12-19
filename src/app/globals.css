@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #1484ef;
+  --color-brand-dark: #0b6ad0;
+  --color-brand-soft: #eaf4fe;
+  --color-ink: #0a0a0a;
+  --color-muted: #5b6270;
+  --color-line: #e7e9ee;
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-montserrat);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Illustrations sit on near-white backgrounds; multiply removes the box edge. */
+.blend {
+  mix-blend-mode: multiply;
+}
+
+/* Concentric arcs echoing the logo mark */
+.arc-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border-style: solid;
+  border-color: var(--color-ink);
+  pointer-events: none;
+}
+
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.fade-up-2 {
+  animation-delay: 0.12s;
+}
+.fade-up-3 {
+  animation-delay: 0.24s;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
