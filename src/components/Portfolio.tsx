@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { brands, serviceFilters, type Brand, type Service } from "@/lib/portfolio";
+import { useEffect, useRef, useState } from "react";
+import { brands, type Brand } from "@/lib/portfolio";
 import { ArrowIcon } from "./icons";
 import { TiltCard } from "./motion";
 
@@ -99,94 +99,41 @@ function BrandVisual({ brand, large }: { brand: Brand; large?: boolean }) {
 
 /* ── Filterable work grid ───────────────────────────────── */
 export function WorkGrid() {
-  const [filter, setFilter] = useState<"All" | Service>("All");
   const [showAll, setShowAll] = useState(false);
-
-  const counts = useMemo(() => {
-    const c: Record<string, number> = { All: brands.length };
-    for (const b of brands) for (const s of b.services) c[s] = (c[s] ?? 0) + 1;
-    return c;
-  }, []);
-
-  const filtered = brands.filter((b) => filter === "All" || b.services.includes(filter));
-  const visible = filter === "All" && !showAll ? filtered.filter((b) => b.featured) : filtered;
+  const visible = showAll ? brands : brands.filter((b) => b.featured);
 
   return (
     <div className="mt-12">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter work by service">
-        {serviceFilters.map((f) => {
-          const active = filter === f;
-          return (
-            <button
-              key={f}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => {
-                setFilter(f);
-                setShowAll(false);
-              }}
-              className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                active ? "text-white" : "border border-line bg-white text-ink/80 hover:border-brand hover:text-brand"
-              }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId="work-filter"
-                  className="btn-gradient absolute inset-0 rounded-full"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              <span className="relative">
-                {f} <span className={active ? "text-white/70" : "text-muted"}>({counts[f] ?? 0})</span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <motion.div layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((b) => (
             <motion.div
               key={b.name}
               layout
               initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
               exit={{ opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
               <TiltCard className="h-full rounded-3xl" max={6}>
                 <article className="gradient-border flex h-full flex-col overflow-hidden rounded-3xl">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <BrandVisual brand={b} large={b.featured} />
-                    <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
-                      {b.services.map((s) => (
-                        <span key={s} className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-ink backdrop-blur">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h3 className="font-display text-xl font-extrabold">{b.name}</h3>
-                        {b.industry && <p className="mt-0.5 text-xs font-semibold tracking-wider text-brand uppercase">{b.industry}</p>}
-                      </div>
-                      {b.url && (
-                        <a
-                          href={b.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Visit ${b.name}`}
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-brand transition-all duration-300 hover:rotate-[-45deg] hover:border-transparent hover:bg-brand hover:text-white"
-                        >
-                          <ArrowIcon className="h-4 w-4" />
-                        </a>
-                      )}
-                    </div>
-                    <p className="mt-3 text-[15px] leading-relaxed text-muted">{b.summary}</p>
+                  <div className="flex items-center justify-between gap-3 p-6">
+                    <h3 className="font-display text-xl font-extrabold">{b.name}</h3>
+                    {b.url && (
+                      <a
+                        href={b.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${b.name}`}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-brand transition-all duration-300 hover:rotate-[-45deg] hover:border-transparent hover:bg-brand hover:text-white"
+                      >
+                        <ArrowIcon className="h-4 w-4" />
+                      </a>
+                    )}
                   </div>
                 </article>
               </TiltCard>
@@ -195,7 +142,7 @@ export function WorkGrid() {
         </AnimatePresence>
       </motion.div>
 
-      {filter === "All" && !showAll && (
+      {!showAll && (
         <div className="mt-10 text-center">
           <button
             type="button"
