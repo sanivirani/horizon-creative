@@ -2,8 +2,8 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Faq from "@/components/Faq";
-import { CountUp, LogoWall, WorkGrid } from "@/components/Portfolio";
-import { brands, caseStudies, headlineStats, sectors } from "@/lib/portfolio";
+import { BrandGrid, CountUp, Industries, TrustedSlider } from "@/components/Portfolio";
+import { brands, caseStudies, categories, headlineStats } from "@/lib/portfolio";
 import {
   Magnetic,
   Parallax,
@@ -18,7 +18,6 @@ import { ArrowIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons
 import {
   auditIncludes,
   emailLink,
-  industries,
   nav,
   process,
   reasons,
@@ -128,6 +127,20 @@ export default function Home() {
           </Stagger>
         </section>
 
+        {/* TRUSTED BY */}
+        <section aria-labelledby="trusted-title" className="pt-24 lg:pt-28">
+          <Reveal className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+            <Eyebrow>Trusted by</Eyebrow>
+            <h2 id="trusted-title" className="font-display text-3xl leading-[1.08] font-extrabold tracking-tight uppercase sm:text-4xl">
+              {brands.length}+ brands across <span className="text-gradient">{categories.length} industries</span>
+            </h2>
+            <p className="mt-4 text-lg text-muted">
+              From emerging startups to established names, businesses rely on us to build their brand and grow it.
+            </p>
+          </Reveal>
+          <TrustedSlider />
+        </section>
+
         {/* SERVICES */}
         <section id="services" className="relative mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
           <div className="grid items-end gap-6 lg:grid-cols-2">
@@ -177,6 +190,53 @@ export default function Home() {
         </section>
 
 
+        {/* FROM SCATTERED TO SORTED */}
+        <section className="noise-dark relative overflow-hidden text-white">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+            <Reveal className="mx-auto max-w-3xl text-center">
+              <Eyebrow light>The difference</Eyebrow>
+              <SectionTitle light>
+                From scattered online <span className="text-gradient">to sorted and selling</span>
+              </SectionTitle>
+              <p className="mt-5 text-lg text-white/65">
+                Most businesses juggle a slow website, random posts and ads nobody tracks. We bring it all into one clear
+                system.
+              </p>
+            </Reveal>
+            <div className="mt-16 grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr]">
+              <Reveal x={-40} y={0}>
+                <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-3">
+                  <Image
+                    src="/img/chaos.webp"
+                    alt="A phone buried in messages, cards and boxes, next to a tidy online store"
+                    width={1000}
+                    height={667}
+                    className="h-auto w-full rounded-2xl"
+                  />
+                  <p className="px-3 pt-4 pb-2 text-sm font-semibold tracking-widest text-white/50 uppercase">Before</p>
+                </div>
+              </Reveal>
+              <Reveal delay={0.2} className="flex justify-center">
+                <span className="btn-gradient flex h-16 w-16 items-center justify-center rounded-full text-white lg:rotate-0">
+                  <ArrowIcon className="h-7 w-7 rotate-90 lg:rotate-0" />
+                </span>
+              </Reveal>
+              <Reveal x={40} y={0} delay={0.15}>
+                <div className="overflow-hidden rounded-3xl border border-white/10 bg-white p-3">
+                  <Image
+                    src="/img/shopkeeper.webp"
+                    alt="A happy shop owner stepping out of a phone showing their online store"
+                    width={1000}
+                    height={667}
+                    className="blend h-auto w-full rounded-2xl"
+                  />
+                  <p className="px-3 pt-4 pb-2 text-sm font-semibold tracking-widest text-brand uppercase">After</p>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
         {/* WORK */}
         <section id="work" className="bg-gradient-to-b from-white via-brand-soft/50 to-white">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
@@ -189,12 +249,12 @@ export default function Home() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="text-lg text-muted lg:pb-2">
-                  From high-converting Shopify storefronts to performance campaigns measured in revenue, here is a
-                  selection of the brands we partner with.
+                  Jewellery houses, fashion labels, FMCG makers, dealerships, developers and D2C brands. Filter by industry to
+                  explore the brands that trust Horizon Creative with their growth.
                 </p>
               </Reveal>
             </div>
-            <WorkGrid />
+            <BrandGrid />
           </div>
         </section>
 
@@ -246,104 +306,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CLIENT LOGOS */}
-        <section id="clients" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <Eyebrow>Our clients</Eyebrow>
-            <SectionTitle>
-              Trusted by <span className="text-gradient">{brands.length}+ brands</span>
-            </SectionTitle>
-            <p className="mt-5 text-lg text-muted">
-              From emerging startups to established players across {sectors.slice(0, -1).join(", ")} and{" "}
-              {sectors[sectors.length - 1]}.
-            </p>
-          </Reveal>
-          <LogoWall />
-        </section>
-
-        {/* FROM SCATTERED TO SORTED */}
-        <section className="noise-dark relative overflow-hidden text-white">
-          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-            <Reveal className="mx-auto max-w-3xl text-center">
-              <Eyebrow light>The difference</Eyebrow>
-              <SectionTitle light>
-                From scattered online <span className="text-gradient">to sorted and selling</span>
-              </SectionTitle>
-              <p className="mt-5 text-lg text-white/65">
-                Most businesses juggle a slow website, random posts and ads nobody tracks. We bring it all into one clear
-                system.
-              </p>
-            </Reveal>
-            <div className="mt-16 grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr]">
-              <Reveal x={-40} y={0}>
-                <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-3">
-                  <Image
-                    src="/img/chaos.webp"
-                    alt="A phone buried in messages, cards and boxes, next to a tidy online store"
-                    width={1000}
-                    height={667}
-                    className="h-auto w-full rounded-2xl"
-                  />
-                  <p className="px-3 pt-4 pb-2 text-sm font-semibold tracking-widest text-white/50 uppercase">Before</p>
-                </div>
-              </Reveal>
-              <Reveal delay={0.2} className="flex justify-center">
-                <span className="btn-gradient flex h-16 w-16 items-center justify-center rounded-full text-white lg:rotate-0">
-                  <ArrowIcon className="h-7 w-7 rotate-90 lg:rotate-0" />
-                </span>
-              </Reveal>
-              <Reveal x={40} y={0} delay={0.15}>
-                <div className="overflow-hidden rounded-3xl border border-white/10 bg-white p-3">
-                  <Image
-                    src="/img/shopkeeper.webp"
-                    alt="A happy shop owner stepping out of a phone showing their online store"
-                    width={1000}
-                    height={667}
-                    className="blend h-auto w-full rounded-2xl"
-                  />
-                  <p className="px-3 pt-4 pb-2 text-sm font-semibold tracking-widest text-brand uppercase">After</p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* WHO WE HELP */}
-        <section id="who" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-          <Reveal className="max-w-2xl">
-            <Eyebrow>Who we help</Eyebrow>
-            <SectionTitle>
-              Built for <span className="text-gradient">every kind of business</span>
-            </SectionTitle>
-          </Reveal>
-          <Stagger className="mt-14 grid gap-6 md:grid-cols-2">
-            {industries.map((ind) => (
-              <StaggerItem key={ind.title}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-brand-soft via-white to-[#f1efff] p-2 transition-transform duration-500 hover:-translate-y-1.5">
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] bg-white">
-                    <Image
-                      src={ind.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 540px, 90vw"
-                      className="blend object-contain transition duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-start justify-between gap-4 p-6">
-                    <div>
-                      <h3 className="font-display text-xl font-extrabold">{ind.title}</h3>
-                      <p className="mt-2 text-[15px] text-muted">{ind.text}</p>
-                    </div>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-brand transition-all duration-300 group-hover:rotate-[-45deg] group-hover:border-transparent group-hover:bg-brand group-hover:text-white">
-                      <ArrowIcon className="h-5 w-5" />
-                    </span>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </section>
-
         {/* FREE AUDIT */}
         <section id="audit" className="relative overflow-hidden bg-gradient-to-b from-white via-brand-soft/70 to-white">
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:py-32">
@@ -388,6 +350,27 @@ export default function Home() {
                 <CtaButtons />
               </Reveal>
             </div>
+          </div>
+        </section>
+
+        {/* INDUSTRIES */}
+        <section id="industries" className="noise-dark relative overflow-hidden text-white">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+            <div className="grid items-end gap-6 lg:grid-cols-2">
+              <Reveal>
+                <Eyebrow light>Industries</Eyebrow>
+                <SectionTitle light>
+                  Industries we&apos;ve <span className="text-gradient">built and scaled</span>
+                </SectionTitle>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="text-lg text-white/65 lg:pb-2">
+                  Every industry buys differently. Our experience across {categories.length} sectors means we already know
+                  what makes your customers stop, trust and buy.
+                </p>
+              </Reveal>
+            </div>
+            <Industries />
           </div>
         </section>
 

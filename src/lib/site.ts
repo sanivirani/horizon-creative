@@ -27,7 +27,7 @@ export const nav = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "Results", href: "#results" },
-  { label: "Clients", href: "#clients" },
+  { label: "Industries", href: "#industries" },
   { label: "Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
 ];
