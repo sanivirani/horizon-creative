@@ -61,7 +61,7 @@ const jsonLd = {
       telephone: site.phoneE164,
       address: { "@type": "PostalAddress", addressRegion: "Gujarat", addressCountry: "IN" },
       areaServed: ["IN", "Worldwide"],
-      sameAs: [site.instagram, site.facebook],
+      sameAs: [site.instagram, site.facebook, site.linkedin],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Digital marketing services",

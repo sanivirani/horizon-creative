@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { emailLink, nav, site, whatsappLink } from "@/lib/site";
-import { InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "./icons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 
 export default function Footer() {
   const ref = useRef<HTMLDivElement>(null);
@@ -67,18 +67,27 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-bold tracking-[0.2em] text-ink uppercase">Follow</h3>
+            <h3 className="font-display text-sm font-bold tracking-[0.2em] text-ink uppercase">Follow us</h3>
             <ul className="mt-5 space-y-3">
-              <li>
-                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-base text-muted hover:text-brand">
-                  <InstagramIcon className="h-4 w-4" /> Instagram
-                </a>
-              </li>
-              <li>
-                <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="text-base text-muted hover:text-brand">
-                  Facebook
-                </a>
-              </li>
+              {[
+                { href: site.instagram, label: "Instagram", Icon: InstagramIcon },
+                { href: site.facebook, label: "Facebook", Icon: FacebookIcon },
+                { href: site.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
+              ].map(({ href, label, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-3 text-base text-muted transition-colors hover:text-brand"
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-transparent group-hover:bg-gradient-brand group-hover:text-white group-hover:shadow-lg group-hover:shadow-brand/30">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

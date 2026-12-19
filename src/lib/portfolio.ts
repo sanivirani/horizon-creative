@@ -33,14 +33,14 @@ export type Brand = {
 const L = (f: string) => `/work/logos/${f}`;
 
 export const brands: Brand[] = [
-  { name: "Toykoo", category: "Toys & Collectibles", logo: L("toykoo.webp"), instagram: "https://www.instagram.com/toykoo.in/", featured: true },
+  { name: "Toykoo", category: "Toys & Collectibles", logo: L("toykoo.svg"), instagram: "https://www.instagram.com/toykoo.in/", featured: true },
   { name: "Jyoti Ayurveda", category: "Health & Wellness", logo: L("jyoti-ayurveda.webp"), instagram: "https://www.instagram.com/jyoti._ayurveda/", featured: true },
-  { name: "Awaken Jewels", category: "Jewellery & Luxury", logo: L("awaken-jewels.webp"), url: "https://awakenjewels.com/pages/live-gold-rate", instagram: "https://www.instagram.com/awakenjewelsofficial/", featured: true },
-  { name: "Kaalyth", category: "Jewellery & Luxury", logo: L("kaalyth.webp"), url: "https://kaalyth.com/", featured: true },
+  { name: "Awaken Jewels", category: "Jewellery & Luxury", logo: L("awaken-jewels.svg"), url: "https://awakenjewels.com/pages/live-gold-rate", instagram: "https://www.instagram.com/awakenjewelsofficial/", featured: true },
+  { name: "Kaalyth", category: "Jewellery & Luxury", logo: L("kaalyth.svg"), url: "https://kaalyth.com/", featured: true },
   { name: "Mantra Diamond", category: "Jewellery & Luxury", logo: L("mantra-diamond.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/mantradiamond_jewelry/" },
-  { name: "Dope Jewels", category: "Jewellery & Luxury", logo: L("dope-jewels.webp"), instagram: "https://www.instagram.com/dope.jewells/" },
+  { name: "Dope Jewels", category: "Jewellery & Luxury", logo: L("dope-jewels.svg"), instagram: "https://www.instagram.com/dope.jewells/" },
   { name: "Evara", category: "Fashion & Apparel", logo: L("evara.svg"), url: "https://evara.me/", featured: true },
-  { name: "Oraza", category: "Oral Care", logo: L("oraza.webp"), url: "https://oraza.in/", instagram: "https://www.instagram.com/orazaworld/", featured: true },
+  { name: "Oraza", category: "Oral Care", logo: L("oraza.svg"), url: "https://oraza.in/", instagram: "https://www.instagram.com/orazaworld/", featured: true },
   { name: "The Maxim Paris", category: "Fragrances", logo: L("maximparis.webp"), logoStyle: "dark", url: "https://themaximparis.com/" },
   { name: "Perfumwala", category: "Fragrances", logo: L("perfumwala.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/perfumwala.co/" },
   { name: "Cleon Smart", category: "Oral Care", logo: L("cleon.webp") },
@@ -48,12 +48,12 @@ export const brands: Brand[] = [
   { name: "Kalatmak Ethnic", category: "Fashion & Apparel", logo: L("kalatmak.webp"), instagram: "https://www.instagram.com/kalatmak_ethnic/" },
   { name: "Little Bite", category: "Food & FMCG", logo: L("little-bite.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/littlebite.cookies/" },
   { name: "Jalpooree", category: "Food & FMCG", logo: L("jalpooree.webp"), instagram: "https://www.instagram.com/jalpooree/" },
-  { name: "Shivay Hero", category: "Automotive", logo: L("shivay-hero.webp"), instagram: "https://www.instagram.com/shivayhero_surat/" },
+  { name: "Shivay Hero", category: "Automotive", logo: L("shivay-hero.svg"), instagram: "https://www.instagram.com/shivayhero_surat/" },
   { name: "Rajdeep Hero", category: "Automotive", logo: L("rajdeep-hero.webp"), instagram: "https://www.instagram.com/rajdeepheroahmedabad/" },
   { name: "Suman Buildcon", category: "Real Estate", logo: L("suman-buildcon.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/sumanbuildconofficial/" },
   { name: "Bansari Resort & Banquet", category: "Hospitality & Dining", logo: L("bansari.webp"), instagram: "https://www.instagram.com/bansari_resort_banquet/" },
   { name: "Expert Netting Solution", category: "Professional Services", logo: L("expert-netting.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/expertnetting_official/" },
-  { name: "OgScale", category: "Toys & Collectibles", logo: L("ogscale.webp"), instagram: "https://www.instagram.com/ogscale_india/" },
+  { name: "OgScale", category: "Toys & Collectibles", logo: L("ogscale.svg"), instagram: "https://www.instagram.com/ogscale_india/" },
 ];
 
 export const categories: { name: Category; blurb: string }[] = [

@@ -208,7 +208,7 @@ body {
     linear-gradient(130deg, #1484ef, #6a5cff, #00c2ff) border-box;
 }
 
-.bg-gradient-brand {
+@utility bg-gradient-brand {
   background: linear-gradient(125deg, #0b6ad0 0%, #1484ef 35%, #6a5cff 75%, #00c2ff 110%);
   background-size: 200% 200%;
   animation: pan 12s ease-in-out infinite alternate;

@@ -12,7 +12,8 @@ export const site = {
   phoneE164: "+919601478973",
   whatsappText: "Hi Horizon Creative, I'd like a free growth audit for my business.",
   instagram: "https://www.instagram.com/the_horizoncreative/",
-  facebook: "https://www.facebook.com/profile.php?id=1326459723894563",
+  facebook: "https://www.facebook.com/profile.php?id=61595931736133",
+  linkedin: "https://www.linkedin.com/company/114414210/",
   location: "Gujarat, India",
   title: "Horizon Creative | Digital Marketing, Websites & Ads Agency in India",
   description:
