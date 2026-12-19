@@ -25,8 +25,9 @@ export const emailLink = `mailto:${site.email}?subject=${encodeURIComponent("Pro
 
 export const nav = [
   { label: "Services", href: "#services" },
-  { label: "Who we help", href: "#who" },
-  { label: "Free audit", href: "#audit" },
+  { label: "Work", href: "#work" },
+  { label: "Results", href: "#results" },
+  { label: "Clients", href: "#clients" },
   { label: "Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
 ];

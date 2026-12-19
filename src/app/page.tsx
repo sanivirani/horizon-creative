@@ -2,6 +2,8 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Faq from "@/components/Faq";
+import { CountUp, LogoWall, WorkGrid } from "@/components/Portfolio";
+import { brands, caseStudies, headlineStats, sectors } from "@/lib/portfolio";
 import {
   Magnetic,
   Parallax,
@@ -105,6 +107,27 @@ export default function Home() {
           </div>
         </div>
 
+
+        {/* HEADLINE STATS */}
+        <section aria-label="Results" className="mx-auto max-w-6xl px-5 pt-20 sm:px-8">
+          <Stagger className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {headlineStats.map((st) => (
+              <StaggerItem key={st.label}>
+                <div className="group h-full rounded-3xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_25px_60px_-30px_rgba(20,132,239,0.6)]">
+                  <CountUp
+                    value={st.value}
+                    prefix={st.prefix}
+                    suffix={st.suffix}
+                    decimals={st.decimals}
+                    className="text-gradient block font-display text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl"
+                  />
+                  <p className="mt-2 text-sm leading-snug text-muted">{st.label}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+
         {/* SERVICES */}
         <section id="services" className="relative mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
           <div className="grid items-end gap-6 lg:grid-cols-2">
@@ -151,6 +174,91 @@ export default function Home() {
               </StaggerItem>
             ))}
           </Stagger>
+        </section>
+
+
+        {/* WORK */}
+        <section id="work" className="bg-gradient-to-b from-white via-brand-soft/50 to-white">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+            <div className="grid items-end gap-6 lg:grid-cols-2">
+              <Reveal>
+                <Eyebrow>Selected work</Eyebrow>
+                <SectionTitle>
+                  Brands we&apos;ve <span className="text-gradient">built and scaled</span>
+                </SectionTitle>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="text-lg text-muted lg:pb-2">
+                  From high-converting Shopify storefronts to performance campaigns measured in revenue, here is a
+                  selection of the brands we partner with.
+                </p>
+              </Reveal>
+            </div>
+            <WorkGrid />
+          </div>
+        </section>
+
+        {/* RESULTS */}
+        <section id="results" className="noise-dark relative overflow-hidden text-white">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+            <Reveal className="max-w-3xl">
+              <Eyebrow light>Proven results</Eyebrow>
+              <SectionTitle light>
+                Growth you can <span className="text-gradient">measure in revenue</span>
+              </SectionTitle>
+              <p className="mt-5 text-lg text-white/65">
+                We run campaigns with a strict focus on profitability and aggressive growth. The numbers speak for
+                themselves.
+              </p>
+            </Reveal>
+            <div className="mt-14 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+              {caseStudies.map((cs, idx) => (
+                <Reveal key={cs.brand} delay={idx * 0.12}>
+                  <TiltCard className="h-full rounded-[28px]" max={5}>
+                    <article className="relative h-full overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] p-7 backdrop-blur sm:p-9">
+                      <div aria-hidden className="bg-gradient-brand absolute -top-24 -right-24 h-56 w-56 rounded-full opacity-30 blur-3xl" />
+                      <p className="relative text-xs font-semibold tracking-[0.2em] text-[#00c2ff] uppercase">{cs.tag}</p>
+                      <h3 className="relative mt-3 font-display text-3xl font-black uppercase">{cs.brand}</h3>
+                      <p className="relative mt-1 text-lg font-semibold text-white/90">{cs.headline}</p>
+                      <div className={`relative mt-8 grid gap-4 ${cs.stats.length > 2 ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1"}`}>
+                        {cs.stats.map((st) => (
+                          <div
+                            key={st.label}
+                            className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors duration-300 hover:border-[#00c2ff]/50 hover:bg-white/[0.08]"
+                          >
+                            <CountUp
+                              value={st.value}
+                              prefix={"prefix" in st ? st.prefix : ""}
+                              suffix={st.suffix}
+                              decimals={st.decimals}
+                              className="text-gradient block font-display text-3xl font-black sm:text-4xl"
+                            />
+                            <p className="mt-1 text-sm text-white/60">{st.label}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="relative mt-6 text-[15px] leading-relaxed text-white/65">{cs.text}</p>
+                    </article>
+                  </TiltCard>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CLIENT LOGOS */}
+        <section id="clients" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <Eyebrow>Our clients</Eyebrow>
+            <SectionTitle>
+              Trusted by <span className="text-gradient">{brands.length}+ brands</span>
+            </SectionTitle>
+            <p className="mt-5 text-lg text-muted">
+              From emerging startups to established players across {sectors.slice(0, -1).join(", ")} and{" "}
+              {sectors[sectors.length - 1]}.
+            </p>
+          </Reveal>
+          <LogoWall />
         </section>
 
         {/* FROM SCATTERED TO SORTED */}
