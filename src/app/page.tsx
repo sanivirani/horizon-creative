@@ -2,6 +2,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Faq from "@/components/Faq";
+import Footer from "@/components/Footer";
 import { BrandGrid, CountUp, Industries, TrustedSlider } from "@/components/Portfolio";
 import { brands, caseStudies, categories, headlineStats } from "@/lib/portfolio";
 import {
@@ -18,7 +19,6 @@ import { ArrowIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons
 import {
   auditIncludes,
   emailLink,
-  nav,
   process,
   reasons,
   services,
@@ -107,8 +107,22 @@ export default function Home() {
         </div>
 
 
+        {/* TRUSTED BY */}
+        <section aria-labelledby="trusted-title" className="pt-24 lg:pt-28">
+          <Reveal className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+            <Eyebrow>Trusted by</Eyebrow>
+            <h2 id="trusted-title" className="font-display text-3xl leading-[1.08] font-extrabold tracking-tight uppercase sm:text-4xl">
+              {brands.length}+ brands across <span className="text-gradient">{categories.length} industries</span>
+            </h2>
+            <p className="mt-4 text-lg text-muted">
+              From emerging startups to established names, businesses rely on us to build their brand and grow it.
+            </p>
+          </Reveal>
+          <TrustedSlider />
+        </section>
+
         {/* HEADLINE STATS */}
-        <section aria-label="Results" className="mx-auto max-w-6xl px-5 pt-20 sm:px-8">
+        <section aria-label="Results" className="mx-auto max-w-6xl px-5 pt-14 sm:px-8">
           <Stagger className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {headlineStats.map((st) => (
               <StaggerItem key={st.label}>
@@ -125,20 +139,6 @@ export default function Home() {
               </StaggerItem>
             ))}
           </Stagger>
-        </section>
-
-        {/* TRUSTED BY */}
-        <section aria-labelledby="trusted-title" className="pt-24 lg:pt-28">
-          <Reveal className="mx-auto max-w-3xl px-5 text-center sm:px-8">
-            <Eyebrow>Trusted by</Eyebrow>
-            <h2 id="trusted-title" className="font-display text-3xl leading-[1.08] font-extrabold tracking-tight uppercase sm:text-4xl">
-              {brands.length}+ brands across <span className="text-gradient">{categories.length} industries</span>
-            </h2>
-            <p className="mt-4 text-lg text-muted">
-              From emerging startups to established names, businesses rely on us to build their brand and grow it.
-            </p>
-          </Reveal>
-          <TrustedSlider />
         </section>
 
         {/* SERVICES */}
@@ -190,6 +190,121 @@ export default function Home() {
         </section>
 
 
+        {/* RESULTS */}
+        <section id="results" className="noise-dark relative overflow-hidden text-white">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+            <Reveal className="max-w-3xl">
+              <Eyebrow light>Proven results</Eyebrow>
+              <SectionTitle light>
+                Growth you can <span className="text-gradient">measure in revenue</span>
+              </SectionTitle>
+              <p className="mt-5 text-lg text-white/65">
+                We run campaigns with a strict focus on profitability and aggressive growth. The numbers speak for
+                themselves.
+              </p>
+            </Reveal>
+            <div className="mt-14 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+              {caseStudies.map((cs, idx) => (
+                <Reveal key={cs.brand} delay={idx * 0.12}>
+                  <TiltCard className="h-full rounded-[28px]" max={5}>
+                    <article className="relative h-full overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-9">
+                      <div aria-hidden className="bg-gradient-brand absolute -top-24 -right-24 h-56 w-56 rounded-full opacity-30 blur-3xl" />
+                      <p className="relative text-xs font-semibold tracking-[0.2em] text-[#00c2ff] uppercase">{cs.tag}</p>
+                      <h3 className="relative mt-3 font-display text-3xl font-black uppercase">{cs.brand}</h3>
+                      <p className="relative mt-1 text-lg font-semibold text-white/90">{cs.headline}</p>
+                      <div className={`relative mt-8 grid gap-4 ${cs.stats.length > 2 ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1"}`}>
+                        {cs.stats.map((st) => (
+                          <div
+                            key={st.label}
+                            className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors sm:p-5 duration-300 hover:border-[#00c2ff]/50 hover:bg-white/[0.08]"
+                          >
+                            <CountUp
+                              value={st.value}
+                              prefix={"prefix" in st ? st.prefix : ""}
+                              suffix={st.suffix}
+                              decimals={st.decimals}
+                              className="text-gradient block font-display text-2xl font-black whitespace-nowrap min-[400px]:text-3xl sm:text-4xl"
+                            />
+                            <p className="mt-1 text-sm text-white/60">{st.label}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="relative mt-6 text-[15px] leading-relaxed text-white/65">{cs.text}</p>
+                    </article>
+                  </TiltCard>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WORK */}
+        <section id="work" className="bg-gradient-to-b from-white via-brand-soft/50 to-white">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+            <div className="grid items-end gap-6 lg:grid-cols-2">
+              <Reveal>
+                <Eyebrow>Selected work</Eyebrow>
+                <SectionTitle>
+                  Brands we&apos;ve <span className="text-gradient">built and scaled</span>
+                </SectionTitle>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="text-lg text-muted lg:pb-2">
+                  Jewellery houses, fashion labels, FMCG makers, dealerships, developers and D2C brands. Filter by industry to
+                  explore the brands that trust Horizon Creative with their growth.
+                </p>
+              </Reveal>
+            </div>
+            <BrandGrid />
+          </div>
+        </section>
+
+        {/* INDUSTRIES */}
+        <section id="industries" className="noise-dark relative overflow-hidden text-white">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+            <div className="grid items-end gap-6 lg:grid-cols-2">
+              <Reveal>
+                <Eyebrow light>Industries</Eyebrow>
+                <SectionTitle light>
+                  Industries we&apos;ve <span className="text-gradient">built and scaled</span>
+                </SectionTitle>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="text-lg text-white/65 lg:pb-2">
+                  Every industry buys differently. Our experience across {categories.length} sectors means we already know
+                  what makes your customers stop, trust and buy.
+                </p>
+              </Reveal>
+            </div>
+            <Industries />
+          </div>
+        </section>
+
+        {/* PROCESS */}
+        <section id="process" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+          <Reveal className="max-w-2xl">
+            <Eyebrow>How we work</Eyebrow>
+            <SectionTitle>
+              Four steps. <span className="text-gradient">No guesswork.</span>
+            </SectionTitle>
+          </Reveal>
+          <ProgressLine className="mt-14 hidden lg:block" />
+          <Stagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" gap={0.15}>
+            {process.map((p) => (
+              <StaggerItem key={p.step}>
+                <div className="group relative h-full overflow-hidden rounded-3xl border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-transparent hover:shadow-[0_30px_60px_-30px_rgba(106,92,255,0.5)]">
+                  <div className="bg-gradient-brand absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
+                  <span className="text-gradient font-display text-6xl font-black opacity-30 transition-opacity group-hover:opacity-100">
+                    {p.step}
+                  </span>
+                  <h3 className="mt-3 font-display text-xl font-extrabold uppercase">{p.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+
         {/* FROM SCATTERED TO SORTED */}
         <section className="noise-dark relative overflow-hidden text-white">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
@@ -233,75 +348,6 @@ export default function Home() {
                   <p className="px-3 pt-4 pb-2 text-sm font-semibold tracking-widest text-brand uppercase">After</p>
                 </div>
               </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* WORK */}
-        <section id="work" className="bg-gradient-to-b from-white via-brand-soft/50 to-white">
-          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-            <div className="grid items-end gap-6 lg:grid-cols-2">
-              <Reveal>
-                <Eyebrow>Selected work</Eyebrow>
-                <SectionTitle>
-                  Brands we&apos;ve <span className="text-gradient">built and scaled</span>
-                </SectionTitle>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="text-lg text-muted lg:pb-2">
-                  Jewellery houses, fashion labels, FMCG makers, dealerships, developers and D2C brands. Filter by industry to
-                  explore the brands that trust Horizon Creative with their growth.
-                </p>
-              </Reveal>
-            </div>
-            <BrandGrid />
-          </div>
-        </section>
-
-        {/* RESULTS */}
-        <section id="results" className="noise-dark relative overflow-hidden text-white">
-          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-            <Reveal className="max-w-3xl">
-              <Eyebrow light>Proven results</Eyebrow>
-              <SectionTitle light>
-                Growth you can <span className="text-gradient">measure in revenue</span>
-              </SectionTitle>
-              <p className="mt-5 text-lg text-white/65">
-                We run campaigns with a strict focus on profitability and aggressive growth. The numbers speak for
-                themselves.
-              </p>
-            </Reveal>
-            <div className="mt-14 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-              {caseStudies.map((cs, idx) => (
-                <Reveal key={cs.brand} delay={idx * 0.12}>
-                  <TiltCard className="h-full rounded-[28px]" max={5}>
-                    <article className="relative h-full overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] p-7 backdrop-blur sm:p-9">
-                      <div aria-hidden className="bg-gradient-brand absolute -top-24 -right-24 h-56 w-56 rounded-full opacity-30 blur-3xl" />
-                      <p className="relative text-xs font-semibold tracking-[0.2em] text-[#00c2ff] uppercase">{cs.tag}</p>
-                      <h3 className="relative mt-3 font-display text-3xl font-black uppercase">{cs.brand}</h3>
-                      <p className="relative mt-1 text-lg font-semibold text-white/90">{cs.headline}</p>
-                      <div className={`relative mt-8 grid gap-4 ${cs.stats.length > 2 ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1"}`}>
-                        {cs.stats.map((st) => (
-                          <div
-                            key={st.label}
-                            className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors duration-300 hover:border-[#00c2ff]/50 hover:bg-white/[0.08]"
-                          >
-                            <CountUp
-                              value={st.value}
-                              prefix={"prefix" in st ? st.prefix : ""}
-                              suffix={st.suffix}
-                              decimals={st.decimals}
-                              className="text-gradient block font-display text-3xl font-black sm:text-4xl"
-                            />
-                            <p className="mt-1 text-sm text-white/60">{st.label}</p>
-                          </div>
-                        ))}
-                      </div>
-                      <p className="relative mt-6 text-[15px] leading-relaxed text-white/65">{cs.text}</p>
-                    </article>
-                  </TiltCard>
-                </Reveal>
-              ))}
             </div>
           </div>
         </section>
@@ -351,52 +397,6 @@ export default function Home() {
               </Reveal>
             </div>
           </div>
-        </section>
-
-        {/* INDUSTRIES */}
-        <section id="industries" className="noise-dark relative overflow-hidden text-white">
-          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-            <div className="grid items-end gap-6 lg:grid-cols-2">
-              <Reveal>
-                <Eyebrow light>Industries</Eyebrow>
-                <SectionTitle light>
-                  Industries we&apos;ve <span className="text-gradient">built and scaled</span>
-                </SectionTitle>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="text-lg text-white/65 lg:pb-2">
-                  Every industry buys differently. Our experience across {categories.length} sectors means we already know
-                  what makes your customers stop, trust and buy.
-                </p>
-              </Reveal>
-            </div>
-            <Industries />
-          </div>
-        </section>
-
-        {/* PROCESS */}
-        <section id="process" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
-          <Reveal className="max-w-2xl">
-            <Eyebrow>How we work</Eyebrow>
-            <SectionTitle>
-              Four steps. <span className="text-gradient">No guesswork.</span>
-            </SectionTitle>
-          </Reveal>
-          <ProgressLine className="mt-14 hidden lg:block" />
-          <Stagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" gap={0.15}>
-            {process.map((p) => (
-              <StaggerItem key={p.step}>
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-transparent hover:shadow-[0_30px_60px_-30px_rgba(106,92,255,0.5)]">
-                  <div className="bg-gradient-brand absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
-                  <span className="text-gradient font-display text-6xl font-black opacity-30 transition-opacity group-hover:opacity-100">
-                    {p.step}
-                  </span>
-                  <h3 className="mt-3 font-display text-xl font-extrabold uppercase">{p.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
         </section>
 
         {/* WHY US */}
@@ -485,41 +485,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="border-t border-line bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-14 sm:px-8 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-xs">
-            <Image src="/horizon-logo.png" alt="Horizon Creative" width={120} height={131} className="h-auto w-28" />
-            <p className="mt-4 text-sm text-muted">
-              Digital marketing agency from {site.location}, working with businesses in India and worldwide.
-            </p>
-          </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm">
-            {nav.map((n) => (
-              <a key={n.href} href={n.href} className="text-muted transition-colors hover:text-brand">
-                {n.label}
-              </a>
-            ))}
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-brand">
-              Instagram
-            </a>
-            <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-brand">
-              Facebook
-            </a>
-          </nav>
-          <div className="text-sm">
-            <a href={`mailto:${site.email}`} className="block font-semibold hover:text-brand">
-              {site.email}
-            </a>
-            <a href={`tel:${site.phoneE164}`} className="mt-2 block font-semibold hover:text-brand">
-              {site.phoneDisplay}
-            </a>
-          </div>
-        </div>
-        <div className="border-t border-line py-6 text-center text-xs text-muted">
-          © Horizon Creative. All rights reserved.
-        </div>
-      </footer>
+      <Footer />
 
       {/* Floating WhatsApp button */}
       <a

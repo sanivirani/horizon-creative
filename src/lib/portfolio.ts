@@ -9,12 +9,15 @@ export type Category =
   | "Jewellery & Luxury"
   | "Fashion & Apparel"
   | "Food & FMCG"
-  | "Lifestyle & D2C"
-  | "Automobile"
+  | "Fragrances"
+  | "Oral Care"
+  | "Toys & Collectibles"
+  | "Automotive"
   | "Real Estate"
-  | "Hospitality"
+  | "Hospitality & Dining"
   | "Health & Wellness"
-  | "Services & B2B";
+  | "Professional Services";
+
 
 export type Brand = {
   name: string;
@@ -30,39 +33,41 @@ export type Brand = {
 const L = (f: string) => `/work/logos/${f}`;
 
 export const brands: Brand[] = [
-  { name: "Toykoo", category: "Lifestyle & D2C", logo: L("toykoo.webp"), instagram: "https://www.instagram.com/toykoo.in/", featured: true },
+  { name: "Toykoo", category: "Toys & Collectibles", logo: L("toykoo.webp"), instagram: "https://www.instagram.com/toykoo.in/", featured: true },
   { name: "Jyoti Ayurveda", category: "Health & Wellness", logo: L("jyoti-ayurveda.webp"), instagram: "https://www.instagram.com/jyoti._ayurveda/", featured: true },
   { name: "Awaken Jewels", category: "Jewellery & Luxury", logo: L("awaken-jewels.webp"), url: "https://awakenjewels.com/pages/live-gold-rate", instagram: "https://www.instagram.com/awakenjewelsofficial/", featured: true },
   { name: "Kaalyth", category: "Jewellery & Luxury", logo: L("kaalyth.webp"), url: "https://kaalyth.com/", featured: true },
   { name: "Mantra Diamond", category: "Jewellery & Luxury", logo: L("mantra-diamond.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/mantradiamond_jewelry/" },
   { name: "Dope Jewels", category: "Jewellery & Luxury", logo: L("dope-jewels.webp"), instagram: "https://www.instagram.com/dope.jewells/" },
-  { name: "Evara", category: "Lifestyle & D2C", logo: L("evara.svg"), url: "https://evara.me/", featured: true },
-  { name: "Oraza", category: "Lifestyle & D2C", logo: L("oraza.webp"), url: "https://oraza.in/", instagram: "https://www.instagram.com/orazaworld/", featured: true },
-  { name: "The Maxim Paris", category: "Lifestyle & D2C", logo: L("maximparis.webp"), logoStyle: "dark", url: "https://themaximparis.com/" },
-  { name: "Perfumwala", category: "Lifestyle & D2C", logo: L("perfumwala.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/perfumwala.co/" },
-  { name: "Cleon Smart", category: "Lifestyle & D2C", logo: L("cleon.webp") },
+  { name: "Evara", category: "Fashion & Apparel", logo: L("evara.svg"), url: "https://evara.me/", featured: true },
+  { name: "Oraza", category: "Oral Care", logo: L("oraza.webp"), url: "https://oraza.in/", instagram: "https://www.instagram.com/orazaworld/", featured: true },
+  { name: "The Maxim Paris", category: "Fragrances", logo: L("maximparis.webp"), logoStyle: "dark", url: "https://themaximparis.com/" },
+  { name: "Perfumwala", category: "Fragrances", logo: L("perfumwala.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/perfumwala.co/" },
+  { name: "Cleon Smart", category: "Oral Care", logo: L("cleon.webp") },
   { name: "Radhe Fashion Surat", category: "Fashion & Apparel", logo: L("radhe-fashion.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/radhe_fashion_05/" },
   { name: "Kalatmak Ethnic", category: "Fashion & Apparel", logo: L("kalatmak.webp"), instagram: "https://www.instagram.com/kalatmak_ethnic/" },
   { name: "Little Bite", category: "Food & FMCG", logo: L("little-bite.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/littlebite.cookies/" },
   { name: "Jalpooree", category: "Food & FMCG", logo: L("jalpooree.webp"), instagram: "https://www.instagram.com/jalpooree/" },
-  { name: "Shivay Hero", category: "Automobile", logo: L("shivay-hero.webp"), instagram: "https://www.instagram.com/shivayhero_surat/" },
-  { name: "Rajdeep Hero", category: "Automobile", logo: L("rajdeep-hero.webp"), instagram: "https://www.instagram.com/rajdeepheroahmedabad/" },
+  { name: "Shivay Hero", category: "Automotive", logo: L("shivay-hero.webp"), instagram: "https://www.instagram.com/shivayhero_surat/" },
+  { name: "Rajdeep Hero", category: "Automotive", logo: L("rajdeep-hero.webp"), instagram: "https://www.instagram.com/rajdeepheroahmedabad/" },
   { name: "Suman Buildcon", category: "Real Estate", logo: L("suman-buildcon.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/sumanbuildconofficial/" },
-  { name: "Bansari Resort & Banquet", category: "Hospitality", logo: L("bansari.webp"), instagram: "https://www.instagram.com/bansari_resort_banquet/" },
-  { name: "Expert Netting Solution", category: "Services & B2B", logo: L("expert-netting.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/expertnetting_official/" },
-  { name: "OgScale", category: "Services & B2B", logo: L("ogscale.webp"), instagram: "https://www.instagram.com/ogscale_india/" },
+  { name: "Bansari Resort & Banquet", category: "Hospitality & Dining", logo: L("bansari.webp"), instagram: "https://www.instagram.com/bansari_resort_banquet/" },
+  { name: "Expert Netting Solution", category: "Professional Services", logo: L("expert-netting.webp"), logoStyle: "badge", instagram: "https://www.instagram.com/expertnetting_official/" },
+  { name: "OgScale", category: "Toys & Collectibles", logo: L("ogscale.webp"), instagram: "https://www.instagram.com/ogscale_india/" },
 ];
 
 export const categories: { name: Category; blurb: string }[] = [
-  { name: "Jewellery & Luxury", blurb: "Premium brands where trust, detail and storytelling sell." },
-  { name: "Fashion & Apparel", blurb: "Collections, drops and festive campaigns that move stock." },
-  { name: "Food & FMCG", blurb: "Everyday products built into brands people ask for by name." },
-  { name: "Lifestyle & D2C", blurb: "Direct-to-consumer brands selling online across India and abroad." },
-  { name: "Automobile", blurb: "Dealerships driving test rides, enquiries and showroom visits." },
-  { name: "Real Estate", blurb: "Projects that need qualified site visits, not just clicks." },
-  { name: "Hospitality", blurb: "Resorts and venues filling dates for stays, weddings and events." },
-  { name: "Health & Wellness", blurb: "High-intent enquiries for health and Ayurveda brands." },
-  { name: "Services & B2B", blurb: "Service businesses that grow on leads, calls and trust." },
+  { name: "Jewellery & Luxury", blurb: "Premium jewellery houses where trust, craftsmanship and storytelling drive the sale." },
+  { name: "Fashion & Apparel", blurb: "Labels and ethnic-wear brands with collections, drops and festive campaigns that move stock." },
+  { name: "Food & FMCG", blurb: "Consumer food brands built into names shoppers recognise and ask for." },
+  { name: "Fragrances", blurb: "Perfume brands where premium positioning and sensory storytelling sell." },
+  { name: "Oral Care", blurb: "Premium and electric toothbrush brands bringing a modern edge to everyday oral care." },
+  { name: "Toys & Collectibles", blurb: "Toy and collectible brands scaling online with performance at the core." },
+  { name: "Automotive", blurb: "Two-wheeler dealerships generating test rides, enquiries and showroom footfall." },
+  { name: "Real Estate", blurb: "Developers that need qualified site visits and serious buyers, not just clicks." },
+  { name: "Hospitality & Dining", blurb: "Resorts, farms and restaurants filling dates for stays, dining and events." },
+  { name: "Health & Wellness", blurb: "Ayurveda and wellness brands earning high-intent enquiries that convert." },
+  { name: "Professional Services", blurb: "Service businesses that grow on qualified leads, calls and credibility." },
 ];
 
 export const nextIndustries = [

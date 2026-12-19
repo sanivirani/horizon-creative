@@ -30,7 +30,7 @@ export default function Header() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {nav.map((item) => (
             <a key={item.href} href={item.href} className="relative text-sm font-medium text-ink/80 transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-brand after:transition-all hover:text-brand hover:after:w-full">
               {item.label}
@@ -48,7 +48,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -66,7 +66,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" className="border-t border-line bg-white px-5 pb-6 md:hidden" aria-label="Mobile">
+        <nav id="mobile-menu" className="border-t border-line bg-white px-5 pb-6 lg:hidden" aria-label="Mobile">
           {nav.map((item) => (
             <a
               key={item.href}

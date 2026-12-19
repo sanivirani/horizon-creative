@@ -53,12 +53,12 @@ export function CountUp({
 
 /* ── Logo renderer ───────────────────────────────────────── */
 export function BrandLogo({ brand, size = "md" }: { brand: Brand; size?: "sm" | "md" | "lg" }) {
-  const box = { sm: "h-10", md: "h-20", lg: "h-24" }[size];
+  const box = { sm: "h-12", md: "h-20", lg: "h-28 sm:h-32" }[size];
   if (!brand.logo) {
     return <span className={`flex ${box} items-center font-display text-lg font-black`}>{brand.name}</span>;
   }
   if (brand.logoStyle === "badge") {
-    const sq = { sm: "h-12 w-12", md: "h-20 w-20", lg: "h-28 w-28" }[size];
+    const sq = { sm: "h-14 w-14", md: "h-20 w-20", lg: "h-32 w-32 sm:h-36 sm:w-36" }[size];
     return (
       <Image
         src={brand.logo}
@@ -226,14 +226,14 @@ function SliderRow({ items, reverse }: { items: Brand[]; reverse?: boolean }) {
             {items.map((b) => (
               <div
                 key={b.name}
-                className="mx-2.5 flex w-72 shrink-0 items-center gap-4 rounded-2xl border border-line bg-white p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_18px_40px_-22px_rgba(20,132,239,0.55)]"
+                className="mx-2.5 flex w-80 shrink-0 items-center gap-4 rounded-2xl border border-line bg-white p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_18px_40px_-22px_rgba(20,132,239,0.55)]"
               >
-                <div className={`flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line/60 ${logoBg(b)}`}>
+                <div className={`flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line/60 ${logoBg(b)}`}>
                   <BrandLogo brand={b} size="sm" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold">{b.name}</p>
-                  <p className="truncate text-xs font-medium text-brand">{b.category}</p>
+                  <p className="truncate text-base font-bold">{b.name}</p>
+                  <p className="truncate text-sm font-medium text-brand">{b.category}</p>
                 </div>
               </div>
             ))}
@@ -305,7 +305,7 @@ export function Industries() {
             <p className="text-xs font-semibold tracking-[0.2em] text-[#00c2ff] uppercase">Next on our horizon</p>
             <h3 className="mt-2 font-display text-2xl font-extrabold text-white">Eager to grow into new industries</h3>
             <p className="mt-2 text-[15px] text-white/60">
-              The playbook that scales jewellery, fashion and D2C brands works far beyond them. If your industry isn&apos;t
+              The playbook that scales jewellery, fashion and consumer brands works far beyond them. If your industry isn&apos;t
               listed yet, let&apos;s make you the first.
             </p>
           </div>
