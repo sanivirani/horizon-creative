@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { brands, type Brand } from "@/lib/portfolio";
-import { ArrowIcon } from "./icons";
+import { ArrowIcon, InstagramIcon } from "./icons";
 import { TiltCard } from "./motion";
 
 /* ── Count-up number ─────────────────────────────────────── */
@@ -97,6 +97,21 @@ function BrandVisual({ brand, large }: { brand: Brand; large?: boolean }) {
   );
 }
 
+function IgLink({ brand, className }: { brand: Brand; className?: string }) {
+  if (!brand.instagram) return null;
+  return (
+    <a
+      href={brand.instagram}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${brand.name} on Instagram`}
+      className={`ig-badge flex items-center justify-center rounded-full text-white transition-transform duration-300 hover:scale-110 ${className ?? ""}`}
+    >
+      <InstagramIcon className="h-4 w-4" />
+    </a>
+  );
+}
+
 /* ── Filterable work grid ───────────────────────────────── */
 export function WorkGrid() {
   const [showAll, setShowAll] = useState(false);
@@ -123,6 +138,8 @@ export function WorkGrid() {
                   </div>
                   <div className="flex items-center justify-between gap-3 p-6">
                     <h3 className="font-display text-xl font-extrabold">{b.name}</h3>
+                    <div className="flex items-center gap-2">
+                    <IgLink brand={b} className="h-10 w-10" />
                     {b.url && (
                       <a
                         href={b.url}
@@ -134,6 +151,7 @@ export function WorkGrid() {
                         <ArrowIcon className="h-4 w-4" />
                       </a>
                     )}
+                    </div>
                   </div>
                 </article>
               </TiltCard>
@@ -160,7 +178,7 @@ export function WorkGrid() {
 /* ── Logo wall ──────────────────────────────────────────── */
 export function LogoWall() {
   return (
-    <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="mt-12 flex flex-wrap justify-center gap-3">
       {brands.map((b, i) => (
         <motion.div
           key={b.name}
@@ -169,7 +187,7 @@ export function LogoWall() {
           viewport={{ once: true, margin: "-40px" }}
           transition={{ delay: (i % 5) * 0.06, duration: 0.5 }}
           whileHover={{ y: -6 }}
-          className="group relative flex aspect-[3/2] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-line bg-white p-4 text-center transition-shadow hover:shadow-[0_20px_50px_-25px_rgba(20,132,239,0.55)]"
+          className="group relative flex aspect-[3/2] w-[calc(50%-6px)] flex-col sm:w-[calc(33.333%-8px)] lg:w-[calc(20%-9.6px)] items-center justify-center gap-3 overflow-hidden rounded-2xl border border-line bg-white p-4 text-center transition-shadow hover:shadow-[0_20px_50px_-25px_rgba(20,132,239,0.55)]"
         >
           <div
             className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -192,6 +210,7 @@ export function LogoWall() {
             </span>
           )}
           <span className="relative text-sm leading-tight font-semibold">{b.name}</span>
+          <IgLink brand={b} className="absolute top-2.5 right-2.5 h-8 w-8" />
         </motion.div>
       ))}
     </div>

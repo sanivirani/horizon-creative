@@ -2,6 +2,7 @@
 // PORTFOLIO: real client work and results only.
 // To add a logo or card image, drop the file in /public/work and set
 // `logo` or `image` on the brand (for example image: "/work/toykoo.webp").
+// Set `instagram` to the brand's IG URL to show a clickable Instagram icon.
 // ─────────────────────────────────────────────────────────────
 
 

@@ -225,3 +225,8 @@ body {
     radial-gradient(500px circle at 90% 90%, rgba(106, 92, 255, 0.3), transparent 60%),
     #07080c;
 }
+
+.ig-badge {
+  background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  box-shadow: 0 6px 16px -6px rgba(214, 36, 159, 0.6);
+}
